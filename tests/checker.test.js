@@ -93,7 +93,8 @@ test("warns about valid but unusual combinations", () => {
 test("finds the number in messy lines", () => {
   for (const text of [
     RIL.toLowerCase(), `  ${RIL}  `, `1. ${RIL}`, `CIN: ${RIL}`, `Reliance Industries Ltd, ${RIL}, Mumbai`,
-    "L17110 MH 1973 PLC 019786", "L17110-MH-1973-PLC-019786", `\u200B${RIL}\u00A0`,
+    "L17110 MH 1973 PLC 019786", "L17110-MH-1973-PLC-019786",
+    "Reliance Industries Ltd L17110 MH 1973 PLC 019786", "L 17110 MH 1973 PLC 019786, Mumbai 400021", `\u200B${RIL}\u00A0`,
   ]) {
     const rows = list(text);
     assert.equal(rows.length, 1, text);

@@ -20,6 +20,8 @@ const FIRST_OPC_YEAR = 2013;
 
 const CIN_SHAPE = /^[A-Z]\d{5}[A-Z]{2}\d{4}[A-Z]{3}\d{6}$/;
 const CIN_LOOSE = /^([A-Z]+)(\d+)([A-Z]+)(\d+)([A-Z]+)(\d+)$/;
+// The same six parts with spaces or hyphens typed between them.
+const CIN_SPACED = /(?<![A-Z0-9])([A-Z])[\s\-./]*(\d{5})[\s\-./]*([A-Z]{2})[\s\-./]*(\d{4})[\s\-./]*([A-Z]{3})[\s\-./]*(\d{6})(?![A-Z0-9])/g;
 const LLPIN_SHAPE = /^[A-Z]{3}-?\d{4}$/;
 
 const TO_DIGIT = { O: "0", Q: "0", D: "0", I: "1", L: "1", Z: "2", S: "5", B: "8" };
@@ -237,7 +239,9 @@ function numbersIn(line) {
   // A single number typed with spaces or hyphens between its parts.
   if (CIN_SHAPE.test(unlabelled.replace(/[\s\-./]/g, ""))) return [unlabelled];
 
-  const words = unlabelled.split(/[\s,;|"'()[\]:]+/).map((w) => w.replace(/^[-.]+|[-.]+$/g, "")).filter(Boolean);
+  // Close the gaps first, so a spaced number beside a name stays in one piece.
+  const joined = unlabelled.replace(CIN_SPACED, "$1$2$3$4$5$6");
+  const words = joined.split(/[\s,;|"'()[\]:]+/).map((w) => w.replace(/^[-.]+|[-.]+$/g, "")).filter(Boolean);
   const found = words.filter((word) => {
     if (LLPIN_SHAPE.test(word)) return true;
     const core = word.replace(/-/g, "");
