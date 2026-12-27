@@ -20,7 +20,7 @@ npm test      # 13 tests, needs Node 18 or later
 | `js/export.js` | Copy and CSV output |
 | `js/app.js` | Connects the page to the checker |
 | `tests/checker.test.js` | Tests, including real CINs |
-| `ai-chats/` | The AI conversations behind this project |
+| `ai-chats/` | A chat about how the code works |
 
 ## How a CIN is read
 
